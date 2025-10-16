@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get Started | Portfolio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+  body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    height: 100vh;
+    background: linear-gradient(135deg, #e0c3fc, #8ec5fc);
+  }
+
+  .scroll-container {
+    display: flex;
+    width: 600vw; /* 6 slides */
+    height: 100vh;
+    transition: transform 0.5s ease;
+    align-items: center;
+  }
+
+  section {
+    width: 100vw;
+    height: 100vh;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    scroll-snap-align: start;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 25px;
+    padding: 40px;
+    width: 70%;
+    max-width: 700px;
+    text-align: center;
+    box-shadow: 0 0 50px rgba(255,255,255,0.3), 0 0 80px rgba(156, 39, 176, 0.2);
+    position: relative;
+  }
+
+  .card img {
+    max-width: 150px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+  }
+
+  h2 { margin-top: 0; color: #6a1b9a; }
+  p { color: #333; line-height: 1.6; }
+
+  /* Arrow buttons */
+  .arrow-btn {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2rem;
+    background: rgba(0,0,0,0.3);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    z-index: 10;
+  }
+  .arrow-left { left: 10px; }
+  .arrow-right { right: 10px; }
+
+  input, textarea, select, button {
+    font-family: 'Poppins', sans-serif;
+  }
+
+  input, textarea, select {
+    width: 80%;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+  }
+
+  button[type="submit"] {
+    background: linear-gradient(90deg,#9b59b6,#c39bd3);
+    color: #fff;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  button[type="submit"]:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(155,89,182,0.5);
+  }
+</style>
+</head>
+<body>
+
+<button class="arrow-btn arrow-left">&#8592;</button>
+<button class="arrow-btn arrow-right">&#8594;</button>
+
+<div class="scroll-container" id="scrollContainer">
+  
+  <section>
+    <div class="card" id="about">
+      <h2>About Me</h2>
+      <img src="images/about.jpg" alt="About Me">
+      <p>Hi, I’m C Keshav Reddy — a tech innovator building impactful digital products.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="card" id="skills">
+      <h2>Skills</h2>
+      <img src="images/skills.png" alt="Skills">
+      <p>Web Development, Data Analytics, SDE, React, Node.js, Python, SQL, Power BI...</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="card" id="projects">
+      <h2>Projects</h2>
+      <img src="images/projects.png" alt="Projects">
+      <p>Portfolio Website, Tourism Website, Virtual Home Tour, Startup Landing Page...</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="card" id="contact-links">
+      <h2>Connect with Me</h2>
+      <img src="images/contact.png" alt="Contact">
+      <p>
+        <a href="https://www.linkedin.com/in/keshav-reddy-035674215" target="_blank">LinkedIn</a> |
+        <a href="mailto:keshavreddy015@example.com">Gmail</a> |
+        <a href="https://wa.me/+917780625861" target="_blank">WhatsApp</a>
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="card" id="form">
+      <h2>Request a Call / Get in Touch</h2>
+      <img src="images/form.png" alt="Form">
+      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required><br>
+        <input type="email" name="email" placeholder="Your Email" required><br>
+        <textarea name="message" placeholder="Your Message" required></textarea><br>
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </section>
+
+  <section>
+    <div class="card" id="feedback">
+      <h2>Feedback</h2>
+      <img src="images/feedback.png" alt="Feedback">
+      <textarea placeholder="Your Feedback" style="width:80%;height:150px;"></textarea>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const container = document.getElementById('scrollContainer');
+const totalSections = container.children.length;
+let currentIndex = 0;
+
+document.querySelector('.arrow-left').addEventListener('click', () => {
+  currentIndex = Math.max(currentIndex - 1, 0);
+  container.style.transform = `translateX(-${currentIndex * 100}vw)`;
+});
+
+document.querySelector('.arrow-right').addEventListener('click', () => {
+  currentIndex = Math.min(currentIndex + 1, totalSections - 1);
+  container.style.transform = `translateX(-${currentIndex * 100}vw)`;
+});
+</script>
+
+</body>
+</html>

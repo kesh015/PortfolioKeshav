@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Development Projects</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+  body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    height: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Full-page background */
+  body {
+    background: url('images/web-bgg.jpg') no-repeat center center;
+    background-size: cover;
+    background-attachment: fixed;
+    color: #fff;
+  }
+
+  /* Dark overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    top:0; left:0;
+    width:100%;
+    height:100%;
+    background: rgba(10,10,10,0.45);
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    padding: 80px 20px;
+    text-align: center;
+  }
+
+  h1 span { color: #00ffa1; }
+  h1 { font-size: 3rem; text-shadow: 0 0 20px #0ff; margin-bottom: 20px; }
+
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    justify-items: center;
+    margin-top: 40px;
+  }
+
+  .project-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(0,255,255,0.2);
+    padding: 30px;
+    width: 300px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 0 40px rgba(0, 255, 255, 0.3);
+  }
+
+  .project-card h2 { color: #00ffa1; margin-bottom: 10px; }
+  .project-card p { color: #ccc; line-height: 1.6; }
+
+  .btn {
+    margin-top: 15px;
+    padding: 10px 25px;
+    background: linear-gradient(90deg, #00ffa1, #00e0ff);
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .btn:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(0,255,255,0.5); }
+
+  /* Back button style */
+  .back-btn {
+    margin-top: 50px;
+    padding: 12px 30px;
+    background: linear-gradient(90deg, #ffcc00, #ff6600);
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .back-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(255,165,0,0.5);
+  }
+
+  @media only screen and (max-width:768px) {
+    h1 { font-size: 2rem; }
+    .projects { gap: 20px; }
+  }
+
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1><span>WEB</span> DEVELOPMENT PROJECTS</h1>
+
+    <div class="projects">
+      <div class="project-card">
+        <h2>Portfolio Website</h2>
+        <p>Fully responsive personal portfolio built using HTML, CSS, and JavaScript.</p>
+        <button class="btn" onclick="window.open('https://github.com/kesh015/Responsive-website', '_blank')">View Project</button>
+      </div>
+
+      <div class="project-card">
+        <h2>Tourism Website</h2>
+        <p>Interactive website with booking and map features to promote travel destinations.</p>
+        <button class="btn" onclick="window.open('https://github.com/yourusername/tourism-website', '_blank')">View Project</button>
+      </div>
+
+      <div class="project-card">
+        <h2>Virtual Home Tour</h2>
+        <p>3D virtual experience using Unity and web integration for real-estate visualization.</p>
+        <button class="btn" onclick="window.open('https://github.com/yourusername/virtual-home-tour', '_blank')">View Project</button>
+      </div>
+
+      <div class="project-card">
+        <h2>Startup Landing Page</h2>
+        <p>Dynamic React-based landing page optimized for performance and SEO.</p>
+        <button class="btn" onclick="window.open('https://github.com/yourusername/startup-landing-page', '_blank')">View Project</button>
+      </div>
+    </div>
+
+    <!-- Back to Home Page Button -->
+    <button class="back-btn" onclick="window.location.href='index.html'">⬅ Back to Home</button>
+
+  </div>
+</body>
+</html>
+            

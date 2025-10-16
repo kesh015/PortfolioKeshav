@@ -11,7 +11,6 @@
     <title>Responsive Website | C Keshav Reddy</title>
 
     <link rel="stylesheet" href="style.css" />
-
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -21,43 +20,224 @@
 <body>
     
 <nav>
-    <img src="images/logo2.png" alt="Website Logo" class="logo" />
+    <img src="images/logokr.jpeg" alt="Website Logo" class="logo" />
     <div class="nav-right">
         <ul id="menu-links">
-            <li>Home</li>
-            <li>Services</li>
-            <li>Projects</li>
-            <li>About Us</li>
+             <li><a href="#home">Home</a></li>
+             <li><a href="#services">Projects</a></li>
+             <li><a href="#about">About Me</a></li>
         </ul>
-        <button class="nav-btn">Get Started <img src="images/arrow-white.png" alt=""></button>
+        <button class="nav-btn" onclick="window.location.href='getstarted.html'">Get Started <img src="images/arrow-white.png" alt=""></button>
     </div>
 
     <img src="images/menu.png" alt="Menu Icon" class="menu-icon" onclick="toggleMenu()" />
 </nav>
 
-<header class="header">
+<header class="header" id="home">
+    <div class="bg-glow"></div>
     <div class="header-content">
         <h1><span>Free</span><br><span>Lancer</span></h1>
         <div class="btn-container">
-            <button class="btn-dark">Request a Call Back <img src="images/phone.png" alt=""></button>
-            <button class="btn-light">Know More <img src="images/arrow-black.png" alt=""></button>
+            <button class="btn-dark" id="callbackBtn">Request a Call Back <img src="images/phone.png" alt=""></button>
+        
         </div>
         <p>Passionate Full Stack Developer looking for great opportunities to build impactful products.</p>
     </div>
     <img src="images/user1.jpg" alt="User Image" class="user-img" />  
 </header>
 
+<!-- Request Call Back Form Modal -->
+<div id="callbackModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    <h2>Request a Call Back</h2>
+    <form id="callbackForm" action="https://formspree.io/f/mblzwlnq" method="POST">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" placeholder="Your Name" required>
+
+      <label for="phone">Phone</label>
+      <input type="tel" id="phone" name="phone" placeholder="Your Phone" pattern="[0-9]{10}" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Your Email" required>
+
+      <label for="service">Project / Service</label>
+      <select id="service" name="service" required>
+        <option value="">Select a Service</option>
+        <option value="web">Web Development</option>
+        <option value="data">Data Analytics</option>
+        <option value="sde">Software Development</option>
+      </select>
+
+      <button type="submit" class="btn-dark">Submit</button>
+      <p id="callbackStatus"></p>
+    </form>
+  </div>
+</div>
+
+<!-- Submission Confirmation Modal -->
+<div id="thankModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    <h2>Thank You!</h2>
+    <p>We’ll reach out to you soon regarding your request.</p>
+  </div>
+</div>
+
+<!-- Get in Touch Modal -->
+<div id="contactModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    <h2>Get in Touch</h2>
+    <form id="contactForm" action="https://formspree.io/f/mblzwlnq" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" placeholder="Your Message" required></textarea>
+      <button type="submit">Send</button>
+      <p id="formStatus"></p>
+    </form>
+  </div>
+</div>
+
+<section class="services fade-in" id="services">
+  <div class="bg-section"></div>
+  <div class="floating-shape shape1"></div>
+  <div class="floating-shape shape2"></div>
+
+  <h2>My Projects & Skills</h2>
+
+  <div class="service-container">
+    <div class="service-card" onclick="window.location.href='web-projects.html'">
+      <img src="images/web.jpg" alt="Web Development">
+      <h3>Web Development</h3>
+      <p>Building responsive, modern websites with clean UI and strong backend integration.</p>
+    </div>
+
+    <div class="service-card" onclick="window.location.href='data.html'">
+      <img src="images/data.png" alt="Data Analytics">
+      <h3>Data Analytics</h3>
+      <p>Building powerful dashboards and insights using Python, SQL, and Power BI to turn raw data into strategic decisions.</p>
+    </div>
+
+    <div class="service-card" onclick="window.location.href='sde.html'">
+      <img src="images/sde.png" alt="Software Development">
+      <h3>Software Development</h3>
+      <p>Developing scalable web and mobile applications using modern stacks like React, Node.js, and Python — turning ideas into digital products.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about fade-in" id="about">
+  <div class="bg-section"></div>
+  <div class="floating-shape shape3"></div>
+  <div class="floating-shape shape4"></div>
+  <div class="about-text">
+    <h2>About Me</h2>
+    <p>Hey there, I’m <strong>C Keshav Reddy</strong> — a tech innovator who loves turning ideas into scalable, human-centered digital products.</p>
+
+    <div class="about-stats">
+      <div class="stat">
+        <h3>12+</h3>
+        <p>Projects Completed</p>
+      </div>
+      <div class="stat">
+        <h3>1500+</h3>
+        <p>Hours of Coding</p>
+      </div>
+      <div class="stat">
+        <h3>5+</h3>
+        <p>Clients Collaborated</p>
+      </div>
+    </div>
+
+    <button class="btn-dark" id="collabBtn">Let’s Collaborate <img src="images/arrow-white.png" alt=""></button>
+  </div>
+  
+  <img src="images/about.jpg" alt="About Image" class="about-img" />
+</section>
+
+<section class="contact fade-in" id="contact">
+  <h2>Let’s Build Something Amazing</h2>
+  <p>Got an idea? I’ll help you make it real. Let’s connect.</p>
+  <button class="btn-contact" id="getInTouchBtn">Get in Touch <img src="images/arrow-white.png" alt=""></button>
+</section>
+
+<footer>
+  <p>© 2025 C Keshav Reddy | Crafted with ❤️</p>
+</footer>
+
 <script>
-    const navbar = document.querySelector('nav');
-    const menuLinks = document.getElementById("menu-links");
+// ----- Navbar, Menu & Scroll -----
+const navbar = document.querySelector('nav');
+const menuLinks = document.getElementById("menu-links");
+function toggleMenu(){ menuLinks.classList.toggle('show-menu'); }
+window.onscroll = () => { navbar.style.background = window.scrollY > 0 ? '#f8f8f8' : 'transparent'; setActiveNav(); };
+const sections = document.querySelectorAll('section');
+const navLi = document.querySelectorAll('nav ul li a');
+function setActiveNav() {
+  let current = "";
+  sections.forEach(section => { const sectionTop = section.offsetTop - 100; if (pageYOffset >= sectionTop) current = section.getAttribute("id"); });
+  navLi.forEach(a => { a.classList.remove("active"); if (a.getAttribute("href").includes(current)) a.classList.add("active"); });
+}
 
-    function toggleMenu() {
-        menuLinks.classList.toggle('show-menu');
-    }
+// ----- Fade In -----
+const fadeEls = document.querySelectorAll('.fade-in');
+const observer = new IntersectionObserver(entries => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.2 });
+fadeEls.forEach(el => observer.observe(el));
 
-    window.onscroll = () => {
-        navbar.style.background = window.scrollY > 0 ? '#f8f8f8' : 'transparent';
-    };
+// ----- Modals & Formspree -----
+const callbackModal = document.getElementById("callbackModal");
+const callbackBtn = document.getElementById("callbackBtn");
+const collabBtn = document.getElementById("collabBtn");
+const callbackClose = callbackModal.querySelector(".close-btn");
+const thankModal = document.getElementById("thankModal");
+const thankClose = thankModal.querySelector(".close-btn");
+const contactModal = document.getElementById("contactModal");
+const getInTouchBtn = document.getElementById("getInTouchBtn");
+const contactClose = contactModal.querySelector(".close-btn");
+
+// Open Modals
+callbackBtn.addEventListener("click", () => callbackModal.style.display = "block");
+collabBtn.addEventListener("click", () => callbackModal.style.display = "block");
+getInTouchBtn.addEventListener("click", () => contactModal.style.display = "block");
+
+// Close Modals
+callbackClose.addEventListener("click", () => callbackModal.style.display = "none");
+thankClose.addEventListener("click", () => thankModal.style.display = "none");
+contactClose.addEventListener("click", () => contactModal.style.display = "none");
+window.addEventListener("click", (e) => {
+  if(e.target === callbackModal) callbackModal.style.display = "none";
+  if(e.target === thankModal) thankModal.style.display = "none";
+  if(e.target === contactModal) contactModal.style.display = "none";
+});
+
+// Callback Form Submission
+document.getElementById("callbackForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const formData = new FormData(this);
+  fetch(this.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } })
+    .then(response => {
+      if(response.ok){
+        callbackModal.style.display = "none";
+        thankModal.style.display = "block";
+        this.reset();
+      } else { document.getElementById("callbackStatus").innerText = "Oops! Something went wrong."; }
+    });
+});
+
+// Contact Form Submission
+document.getElementById("contactForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const formData = new FormData(this);
+  fetch(this.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } })
+    .then(response => {
+      if(response.ok){
+        contactModal.style.display = "none";
+        document.getElementById("formStatus").innerText = "Thanks! We'll contact you soon.";
+        this.reset();
+      } else { document.getElementById("formStatus").innerText = "Oops! Something went wrong."; }
+    });
+});
 </script>
 
 </body>
